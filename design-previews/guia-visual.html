@@ -1,0 +1,476 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MarmiFitness — guia visual</title>
+<link rel="icon" href="../public/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:ital,wght@0,700;0,800;0,900;1,900&family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;0,700;1,400&family=IBM+Plex+Mono:wght@500;600;700&display=swap" rel="stylesheet">
+<style>
+/* ============================================================
+   SISTEMA VISUAL — MarmiFitness
+   Estes valores viram os tokens do tema Vuetify. Não improvisar fora daqui.
+   ============================================================ */
+:root{
+  /* --- oficiais da marca --- */
+  --branco:#FFFFFF;
+  --lima:#80CC28;
+  --grafite:#212C3A;
+  /* --- derivados confirmados --- */
+  --grafite-profundo:#161F2B;   /* fundo das faixas escuras */
+  --neutro-claro:#F1F4F6;       /* fundo das faixas claras */
+  /* --- derivados de interface --- */
+  --lima-hover:#68A621;         /* botão pressionado */
+  --lima-texto:#4A7A18;         /* lima que passa AA em texto sobre fundo claro (5,14:1) */
+  --grafite-elevado:#304054;    /* superfície sobre fundo escuro */
+  --grafite-muted:#57677A;      /* texto de corpo sobre fundo claro */
+  --linha-neutra:#DAE2E7;       /* hairline e bordas */
+
+  --font-display:'Archivo',system-ui,sans-serif;
+  --font-body:'IBM Plex Sans',system-ui,sans-serif;
+  --font-mono:'IBM Plex Mono','Courier New',monospace;
+}
+*,*::before,*::after{box-sizing:border-box}
+body{margin:0;background:var(--branco);color:var(--grafite);font-family:var(--font-body);font-size:17px;line-height:1.6;-webkit-font-smoothing:antialiased}
+.container{max-width:1240px;margin:0 auto;padding:0 24px}
+@media(min-width:768px){.container{padding:0 64px}}
+a{color:inherit}
+h1,h2,h3{margin:0}
+
+/* ---------- TIPOGRAFIA ----------
+   H1 (hero): Archivo 900 reto, uma palavra em itálico lima — itálico com escassez.
+   H2 (seções): itálico em faixa escura, reto em faixa clara — a alternância vira tipografia. */
+.h1{font-family:var(--font-display);font-weight:900;font-size:36px;line-height:1.05;letter-spacing:-.015em}
+.h2{font-family:var(--font-display);font-weight:900;font-size:27px;line-height:1.1;letter-spacing:-.01em}
+.h3{font-family:var(--font-display);font-weight:800;font-size:18px;line-height:1.25}
+.corpo{font-size:16px;line-height:1.6}
+.numero{font-family:var(--font-mono);font-weight:700;font-size:36px;line-height:1;letter-spacing:-.005em}
+.label{font-family:var(--font-mono);font-weight:600;font-size:11px;line-height:1.2;letter-spacing:.12em;text-transform:uppercase}
+@media(min-width:768px){
+  .h1{font-size:64px}.h2{font-size:36px}.h3{font-size:21px}
+  .corpo{font-size:17px}.numero{font-size:56px}.label{font-size:12.5px}
+}
+.grifo{font-style:italic;font-weight:900;color:var(--lima-texto)}
+
+/* ---------- FAIXAS ---------- */
+.faixa-escura{background:var(--grafite-profundo);color:var(--branco)}
+.faixa-escura .h2{font-style:italic}
+.faixa-escura .corpo{color:rgba(255,255,255,.72)}
+.faixa-escura .label{color:var(--lima)}
+.faixa-escura .numero{color:var(--lima)}
+.faixa-clara{background:var(--neutro-claro);color:var(--grafite)}
+.faixa-clara .h2{font-style:normal}
+.faixa-clara .corpo{color:var(--grafite-muted)}
+.faixa-clara .label{color:var(--lima-texto)}
+.faixa-clara .numero{color:var(--grafite-profundo)}
+
+/* ---------- LOGO ---------- */
+.logo{display:flex;align-items:center;gap:12px;text-decoration:none}
+.logo svg{width:44px;height:42px;flex:0 0 auto}
+.logo-wordmark{display:flex;flex-direction:column;font-family:var(--font-display);font-weight:900;font-style:italic;font-size:18px;line-height:.92;letter-spacing:-.01em}
+.wm-marmi{color:var(--grafite)}
+.wm-fitness{color:var(--lima-texto)} /* lima puro sobre branco mede 1,98:1 — ilegível em tamanho de navbar */
+
+/* ---------- BOTÕES ----------
+   Radius 6px e caixa de frase: tom comercial, não grito.
+   O anel que expande no hover é o eco do pulso. */
+.btn{position:relative;display:inline-block;white-space:nowrap;font-family:var(--font-body);font-weight:700;font-size:15px;padding:16px 32px;border-radius:6px;border:1.5px solid transparent;cursor:pointer;text-decoration:none;transition:background-color .2s,box-shadow .2s,border-color .2s,color .2s}
+.btn-primario{background:var(--lima);color:var(--grafite-profundo)}
+.btn-primario:hover{background:var(--lima-hover);box-shadow:0 4px 12px rgba(33,44,58,.15)}
+.btn-primario::after{content:"";position:absolute;inset:-1.5px;border-radius:8px;border:2px solid var(--lima);opacity:0;pointer-events:none}
+.btn-primario:hover::after,.btn-primario.demo-hover::after{animation:anel 220ms ease-out forwards}
+@keyframes anel{from{inset:-1.5px;opacity:.9}to{inset:-9px;opacity:0}}
+.btn-secundario{background:transparent;border-color:var(--grafite);color:var(--grafite)}
+.btn-secundario:hover{border-color:var(--lima);background:rgba(33,44,58,.04)}
+.faixa-escura .btn-secundario{border-color:var(--lima);color:var(--branco)}
+.faixa-escura .btn-secundario:hover{background:rgba(128,204,40,.12)}
+.btn[aria-disabled=true]{pointer-events:none}
+.btn-primario[aria-disabled=true]{background:#E4E8EB;color:#9AA3AC}
+.btn-primario[aria-disabled=true]::after{display:none}
+.btn-secundario[aria-disabled=true]{border-color:#D5DADD;color:#B7BEC4}
+.btn:focus-visible{outline:3px solid var(--grafite);outline-offset:3px}
+.faixa-escura .btn:focus-visible{outline-color:var(--branco)}
+.demo-hover{background:var(--lima-hover)!important;box-shadow:0 4px 12px rgba(33,44,58,.15)}
+.demo-hover-sec{border-color:var(--lima)!important;background:rgba(33,44,58,.04)!important}
+.link-ghost{font-weight:600;text-decoration:none;border-bottom:2px solid var(--lima);padding-bottom:2px}
+.link-ghost:hover{color:var(--lima-texto)}
+.faixa-escura .link-ghost:hover{color:var(--lima)}
+
+/* ---------- COSTURA: corte diagonal + pulso ----------
+   polygon dentro de SVG, NÃO clip-path: clip-path quebra o disparo do
+   IntersectionObserver usado em scroll-reveal. Abaixo de 768px o corte vira reto. */
+.costura{position:relative;line-height:0}
+.costura svg{display:block;width:100%;height:56px}
+@media(min-width:768px){.costura svg{height:88px}}
+.costura .pulso{fill:none;stroke:var(--lima);stroke-width:4;stroke-linecap:round;stroke-linejoin:round;vector-effect:non-scaling-stroke}
+.corte-reto,.pulso-reto{display:none}
+@media(max-width:767px){.corte-diag,.pulso-diag{display:none}.corte-reto,.pulso-reto{display:block}}
+/* costura reta: usada antes da faixa de números, onde a diagonal brigaria
+   com o padrão de blocos alternados logo abaixo */
+.costura-plana .corte-diag,.costura-plana .pulso-diag{display:none}
+.costura-plana .corte-reto,.costura-plana .pulso-reto{display:block}
+/* Só a primeira costura se desenha, uma vez, na carga.
+   O comprimento do traço é medido em JS: com vector-effect:non-scaling-stroke o
+   dash é contado em pixels de TELA, não do viewBox — um valor fixo deixa o traço
+   morrer antes da borda em telas largas. */
+.pulso-primeira{stroke-dashoffset:var(--traco,2000);animation:desenha 900ms ease-out .45s forwards}
+@keyframes desenha{to{stroke-dashoffset:0}}
+.tick{display:block;width:40px;height:4px;background:var(--lima);border-radius:2px}
+
+/* ---------- STYLE TILE ---------- */
+.tile{background:var(--branco);padding:56px 0 48px;border-bottom:1px solid var(--linha-neutra)}
+.tile-marca{font-family:var(--font-mono);font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--lima-texto);margin-bottom:8px}
+.tile-titulo{font-family:var(--font-display);font-weight:900;font-size:34px;margin-bottom:6px}
+.tile-sub{color:var(--grafite-muted);max-width:640px;margin:0 0 40px}
+.tile-bloco{margin-bottom:44px}
+.rotulo{display:block;font-family:var(--font-mono);font-weight:600;font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--grafite-muted);margin-bottom:16px}
+.swatches{display:grid;grid-template-columns:repeat(auto-fill,minmax(190px,1fr));gap:16px}
+.swatch{border:1px solid var(--linha-neutra);border-radius:8px;overflow:hidden;background:var(--branco)}
+.swatch-cor{height:68px}
+.swatch-info{padding:10px 12px}
+.swatch-hex{font-family:var(--font-mono);font-weight:600;font-size:13px}
+.swatch-papel{font-size:12px;line-height:1.4;color:var(--grafite-muted);margin-top:2px}
+.swatch-novo{font-family:var(--font-mono);font-size:10px;letter-spacing:.1em;color:var(--lima-texto);text-transform:uppercase;margin-top:4px}
+.escala-linha{display:flex;align-items:baseline;gap:20px;flex-wrap:wrap;border-bottom:1px dashed var(--linha-neutra);padding-bottom:14px;margin-bottom:14px}
+/* nowrap só a partir de 768px: em tela estreita o spec longo estoura a largura da página */
+.escala-spec{font-family:var(--font-mono);font-size:11px;color:var(--grafite-muted)}
+@media(min-width:768px){.escala-spec{white-space:nowrap}}
+.botoes-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:20px;align-items:start}
+.botao-cel{display:flex;flex-direction:column;gap:10px;align-items:flex-start}
+.botao-estado{font-family:var(--font-mono);font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--grafite-muted)}
+.faixa-escura .botao-estado{color:rgba(255,255,255,.6)}
+.demo-escura{background:var(--grafite-profundo);padding:24px;border-radius:8px;margin-top:20px}
+
+/* ---------- NAV + HERO ---------- */
+.nav{display:flex;align-items:center;justify-content:space-between;gap:24px;padding:24px 0;border-bottom:1px solid var(--linha-neutra);flex-wrap:wrap}
+.nav-links{display:flex;gap:28px;align-items:center;font-size:15px;font-weight:600;flex-wrap:wrap}
+/* :not(.btn) — senão a cor do link vence a do botão e o CTA perde o contraste calculado */
+.nav-links a:not(.btn){text-decoration:none;color:var(--grafite)}
+.nav-links a:not(.btn):hover{color:var(--lima-texto)}
+.nav .btn{padding:12px 22px;font-size:14px}
+.hero{background:var(--branco);padding:56px 0 72px}
+.hero-grid{display:grid;gap:40px;grid-template-columns:1fr;align-items:center}
+@media(min-width:768px){.hero-grid{grid-template-columns:1.05fr 1fr;gap:56px}}
+.hero-corpo{max-width:520px;margin:24px 0 32px;color:var(--grafite-muted)}
+.hero-ctas{display:flex;gap:24px;align-items:center;flex-wrap:wrap}
+.hero-foto{border:1px solid var(--grafite);border-radius:8px;aspect-ratio:4/3;
+  background:repeating-linear-gradient(115deg,#E7ECEF 0 20px,#DFE5E9 20px 40px);
+  display:flex;align-items:flex-end;justify-content:flex-end;padding:14px;overflow:hidden}
+.hero-foto span{font-family:var(--font-mono);font-size:10px;letter-spacing:.1em;text-transform:uppercase;color:var(--grafite-muted);text-align:right;max-width:220px;line-height:1.5}
+
+/* ---------- BENEFÍCIOS EM FAIXAS ---------- */
+.faixa-beneficio{padding:56px 0}
+.beneficio{display:flex;gap:28px;align-items:flex-start;max-width:900px;margin-top:24px}
+.beneficio-icone{flex:0 0 auto;width:52px;height:52px;color:var(--lima);transition:transform .2s}
+@media(min-width:768px){.beneficio-icone{width:64px;height:64px}}
+.faixa-clara .beneficio-icone{color:var(--lima-texto)}
+.beneficio:hover .beneficio-icone{transform:scale(1.1) rotate(-4deg)}
+.beneficio:hover .tick{animation:varre 500ms ease-out}
+@keyframes varre{from{transform:scaleX(0);transform-origin:left}to{transform:scaleX(1);transform-origin:left}}
+.beneficio .tick{margin-bottom:14px}
+.beneficio h3{margin-bottom:10px}
+
+/* ---------- NÚMEROS: alternância em escala menor ---------- */
+.numeros{display:grid;grid-template-columns:repeat(2,1fr)}
+@media(min-width:768px){.numeros{grid-template-columns:repeat(4,1fr)}}
+/* centralizado: os blocos são full-bleed e não têm como alinhar à margem do
+   container sem brigar com ela em toda largura de tela */
+.num-cel{padding:44px 28px;text-align:center}
+.num-rotulo{display:block;font-family:var(--font-mono);font-weight:600;font-size:12px;letter-spacing:.12em;text-transform:uppercase;margin-top:12px;line-height:1.5}
+.faixa-escura .num-rotulo{color:rgba(255,255,255,.7)}
+.faixa-clara .num-rotulo{color:var(--grafite-muted)}
+.fio-numeros{width:100%;height:14px;display:block}
+.tag-placeholder{display:inline-block;margin-top:12px;font-family:var(--font-mono);font-size:10px;letter-spacing:.08em;text-transform:uppercase;border-radius:3px;padding:2px 6px}
+.faixa-clara .tag-placeholder{color:#946200;border:1px solid rgba(148,98,0,.35)}
+.faixa-escura .tag-placeholder{color:#F2C14E;border:1px solid rgba(242,193,78,.4)}
+.faixa-clara .tag-real{color:var(--lima-texto);border-color:rgba(74,122,24,.5)}
+.faixa-escura .tag-real{color:var(--lima);border-color:rgba(128,204,40,.45)}
+
+.rodape-preview{padding:40px 0 64px;background:var(--branco);font-size:14px;color:var(--grafite-muted);border-top:1px solid var(--linha-neutra)}
+.rodape-preview strong{color:var(--grafite)}
+.rodape-preview code{font-family:var(--font-mono);font-size:.9em;background:var(--neutro-claro);padding:1px 5px;border-radius:3px}
+
+@media (prefers-reduced-motion:reduce){
+  *{animation:none!important;transition:none!important}
+  .pulso-primeira{stroke-dashoffset:0}
+}
+</style>
+</head>
+<body>
+
+<!-- ====================== STYLE TILE — O CONTRATO ====================== -->
+<section class="tile">
+  <div class="container">
+    <div class="tile-marca">MarmiFitness · guia visual</div>
+    <div class="tile-titulo">Sistema visual do site</div>
+    <p class="tile-sub">Estes valores são a fonte de verdade do projeto. Viram tokens do tema Vuetify —
+    nenhum hex escrito à mão em componente, nenhuma cor que não esteja aqui.</p>
+
+    <div class="tile-bloco">
+      <span class="rotulo">Paleta e papel de cada cor</span>
+      <div class="swatches">
+        <div class="swatch"><div class="swatch-cor" style="background:#FFFFFF;border-bottom:1px solid #DAE2E7"></div><div class="swatch-info"><div class="swatch-hex">#FFFFFF</div><div class="swatch-papel">Branco — fundo do hero e das superfícies</div></div></div>
+        <div class="swatch"><div class="swatch-cor" style="background:#80CC28"></div><div class="swatch-info"><div class="swatch-hex">#80CC28</div><div class="swatch-papel">Lima oficial — CTA, costura, ícone. Nunca fundo de área grande</div></div></div>
+        <div class="swatch"><div class="swatch-cor" style="background:#212C3A"></div><div class="swatch-info"><div class="swatch-hex">#212C3A</div><div class="swatch-papel">Grafite oficial — títulos e texto sobre claro</div></div></div>
+        <div class="swatch"><div class="swatch-cor" style="background:#161F2B"></div><div class="swatch-info"><div class="swatch-hex">#161F2B</div><div class="swatch-papel">Grafite profundo — fundo das faixas escuras</div></div></div>
+        <div class="swatch"><div class="swatch-cor" style="background:#F1F4F6"></div><div class="swatch-info"><div class="swatch-hex">#F1F4F6</div><div class="swatch-papel">Neutro claro — fundo das faixas claras</div></div></div>
+        <div class="swatch"><div class="swatch-cor" style="background:#4A7A18"></div><div class="swatch-info"><div class="swatch-hex">#4A7A18</div><div class="swatch-papel">Lima de texto — label e ícone sobre fundo claro (5,14:1)</div><div class="swatch-novo">novo · validar</div></div></div>
+        <div class="swatch"><div class="swatch-cor" style="background:#68A621"></div><div class="swatch-info"><div class="swatch-hex">#68A621</div><div class="swatch-papel">Lima hover — botão pressionado</div><div class="swatch-novo">novo · validar</div></div></div>
+        <div class="swatch"><div class="swatch-cor" style="background:#57677A"></div><div class="swatch-info"><div class="swatch-hex">#57677A</div><div class="swatch-papel">Grafite muted — corpo de texto sobre claro</div><div class="swatch-novo">novo · validar</div></div></div>
+        <div class="swatch"><div class="swatch-cor" style="background:#304054"></div><div class="swatch-info"><div class="swatch-hex">#304054</div><div class="swatch-papel">Grafite elevado — superfície sobre fundo escuro</div><div class="swatch-novo">novo · validar</div></div></div>
+        <div class="swatch"><div class="swatch-cor" style="background:#DAE2E7"></div><div class="swatch-info"><div class="swatch-hex">#DAE2E7</div><div class="swatch-papel">Linha neutra — hairline, bordas, divisores</div><div class="swatch-novo">novo · validar</div></div></div>
+      </div>
+    </div>
+
+    <div class="tile-bloco">
+      <span class="rotulo">Escala tipográfica — Archivo · IBM Plex Sans · IBM Plex Mono</span>
+      <div>
+        <div class="escala-linha"><span class="h1">Sem <span class="grifo">risco</span></span><span class="escala-spec">H1 hero · Archivo 900 reto + 1 palavra 900 itálico · 64px · LH 1.05 · −.015em</span></div>
+        <div class="escala-linha"><span class="h2" style="font-style:italic">Em faixa escura</span><span class="escala-spec">H2 · Archivo 900 itálico · 36px · LH 1.1</span></div>
+        <div class="escala-linha"><span class="h2">Em faixa clara</span><span class="escala-spec">H2 · Archivo 900 reto · 36px · LH 1.1</span></div>
+        <div class="escala-linha"><span class="h3">Sem investimento em estoque</span><span class="escala-spec">H3 · Archivo 800 · 21px · sempre reto</span></div>
+        <div class="escala-linha"><span class="corpo" style="color:var(--grafite-muted)">O parceiro cede o espaço e recebe por unidade vendida.</span><span class="escala-spec">Corpo · Plex Sans 400 · 17px · LH 1.6</span></div>
+        <div class="escala-linha"><span class="numero" style="color:var(--grafite-profundo)">30%</span><span class="escala-spec">Número · Plex Mono 700 · 56px · LH 1</span></div>
+        <div class="escala-linha"><span class="label" style="color:var(--lima-texto)">Margem por unidade</span><span class="escala-spec">Label · Plex Mono 600 · 12,5px · caixa alta · .12em</span></div>
+      </div>
+    </div>
+
+    <div class="tile-bloco">
+      <span class="rotulo">Botões — os estados</span>
+      <div class="botoes-grid">
+        <div class="botao-cel"><span class="botao-estado">Primário · default</span><a class="btn btn-primario" href="#">Seja um ponto de venda</a></div>
+        <div class="botao-cel"><span class="botao-estado">Primário · hover</span><a class="btn btn-primario demo-hover" href="#">Seja um ponto de venda</a></div>
+        <div class="botao-cel"><span class="botao-estado">Primário · desabilitado</span><a class="btn btn-primario" aria-disabled="true">Seja um ponto de venda</a></div>
+        <div class="botao-cel"><span class="botao-estado">Secundário · default</span><a class="btn btn-secundario" href="#">Conhecer o modelo</a></div>
+        <div class="botao-cel"><span class="botao-estado">Secundário · hover</span><a class="btn btn-secundario demo-hover-sec" href="#">Conhecer o modelo</a></div>
+        <div class="botao-cel"><span class="botao-estado">Secundário · desabilitado</span><a class="btn btn-secundario" aria-disabled="true">Conhecer o modelo</a></div>
+      </div>
+      <div class="demo-escura faixa-escura">
+        <div class="botoes-grid">
+          <div class="botao-cel"><span class="botao-estado">Primário · sobre faixa escura</span><a class="btn btn-primario" href="#">Seja um ponto de venda</a></div>
+          <div class="botao-cel"><span class="botao-estado">Secundário · sobre faixa escura</span><a class="btn btn-secundario" href="#">Conhecer o modelo</a></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="tile-bloco">
+      <span class="rotulo">Benefício sem chrome e costura de pulso</span>
+      <div class="beneficio">
+        <svg class="beneficio-icone" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 7h18v12a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><path d="M8 7V5a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/><path d="M3 13h18"/></svg>
+        <div>
+          <span class="tick"></span>
+          <h3 class="h3">Sem investimento em estoque</h3>
+          <p class="corpo" style="color:var(--grafite-muted)">O freezer chega pronto, adesivado e abastecido. Sua academia não compra estoque — só recebe.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ====================== NAV + HERO ====================== -->
+<header>
+  <div class="container">
+    <nav class="nav">
+      <a class="logo" href="#">
+        <svg viewBox="0 0 440 420" aria-label="MarmiFitness" role="img">
+          <g fill="none" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M 112 196 L 112 166 Q 112 152 126 152 L 190 152 Q 204 152 204 166 L 204 196" stroke="#212C3A" stroke-width="17"/>
+            <rect x="32" y="192" width="292" height="182" rx="44" stroke="#212C3A" stroke-width="20"/>
+            <path d="M 0 276 L 128 276 L 152 232 L 168 276 L 190 342 L 214 150 C 214 114 197 106 195 80 C 193 54 205 42 217 30" stroke="#80CC28" stroke-width="18"/>
+            <path d="M 268 158 C 283 140 280 124 268 114 C 259 106 263 90 273 80" stroke="#80CC28" stroke-width="14"/>
+          </g>
+        </svg>
+        <span class="logo-wordmark"><span class="wm-marmi">MARMI</span><span class="wm-fitness">FITNESS</span></span>
+      </a>
+      <div class="nav-links">
+        <a href="#">O modelo</a>
+        <a href="#">A linha</a>
+        <a href="#">White label</a>
+        <a href="#">Contato</a>
+        <a class="btn btn-primario" href="#">Seja um ponto de venda</a>
+      </div>
+    </nav>
+  </div>
+
+  <section class="hero">
+    <div class="container">
+      <div class="hero-grid">
+        <div>
+          <h1 class="h1">Estoque de marmitas fit,<br>sem <span class="grifo">risco</span> para o seu caixa.</h1>
+          <p class="corpo hero-corpo">Levamos o freezer adesivado, reabastecemos periodicamente e cuidamos da divulgação. Você recebe por unidade vendida — sem investir em estoque.</p>
+          <div class="hero-ctas">
+            <a class="btn btn-primario" href="#">Seja um ponto de venda</a>
+            <a class="link-ghost" href="#">Conhecer o modelo →</a>
+          </div>
+        </div>
+        <div class="hero-foto"><span>Placeholder — foto real de freezer adesivado em academia ou mercado</span></div>
+      </div>
+    </div>
+  </section>
+</header>
+
+<!-- costura 1: branco → escuro. A única animada: se desenha uma vez na carga -->
+<div class="costura" style="background:var(--grafite-profundo)" aria-hidden="true">
+  <svg viewBox="0 0 1200 90" preserveAspectRatio="none">
+    <polygon class="corte-diag" points="0,0 1200,0 1200,45 0,85" fill="#FFFFFF"/>
+    <polygon class="corte-reto" points="0,0 1200,0 1200,58 0,58" fill="#FFFFFF"/>
+    <path class="pulso pulso-diag pulso-primeira" d="M0 85 L392.00 71.93 L406.40 41.45 L425.60 84.81 L440.00 70.33 L692.00 61.93 L706.40 27.45 L725.60 76.81 L740.00 60.33 L1200 45"/>
+    <path class="pulso pulso-reto pulso-primeira" d="M0 58 L392.00 58.00 L406.40 28.00 L425.60 72.00 L440.00 58.00 L692.00 58.00 L706.40 24.00 L725.60 74.00 L740.00 58.00 L1200 58"/>
+  </svg>
+</div>
+
+<!-- ====================== BENEFÍCIO 1 (faixa escura) ====================== -->
+<section class="faixa-escura faixa-beneficio">
+  <div class="container">
+    <span class="label">Para o estabelecimento parceiro</span>
+    <div class="beneficio">
+      <svg class="beneficio-icone" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 7h18v12a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><path d="M8 7V5a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/><path d="M3 13h18"/></svg>
+      <div>
+        <span class="tick"></span>
+        <h3 class="h3">Sem investimento em estoque</h3>
+        <p class="corpo">O freezer chega pronto, adesivado e abastecido. Sua academia não compra estoque — só recebe.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="costura" style="background:var(--neutro-claro)" aria-hidden="true">
+  <svg viewBox="0 0 1200 90" preserveAspectRatio="none">
+    <polygon class="corte-diag" points="0,0 1200,0 1200,85 0,45" fill="#161F2B"/>
+    <polygon class="corte-reto" points="0,0 1200,0 1200,58 0,58" fill="#161F2B"/>
+    <path class="pulso pulso-diag" d="M0 45 L392.00 58.07 L406.40 28.55 L425.60 73.19 L440.00 59.67 L692.00 68.07 L706.40 34.55 L725.60 85.19 L740.00 69.67 L1200 85"/>
+    <path class="pulso pulso-reto" d="M0 58 L392.00 58.00 L406.40 28.00 L425.60 72.00 L440.00 58.00 L692.00 58.00 L706.40 24.00 L725.60 74.00 L740.00 58.00 L1200 58"/>
+  </svg>
+</div>
+
+<!-- ====================== BENEFÍCIO 2 (faixa clara) ====================== -->
+<section class="faixa-clara faixa-beneficio">
+  <div class="container">
+    <span class="label">Operação contínua</span>
+    <div class="beneficio">
+      <svg class="beneficio-icone" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a9 9 0 1 1-3-6.7"/><path d="M21 3v6h-6"/></svg>
+      <div>
+        <span class="tick"></span>
+        <h3 class="h3">Reposição por nossa conta</h3>
+        <p class="corpo">Acompanhamos o giro e reabastecemos periodicamente. Você não faz pedido, não controla estoque — só vende.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="costura" style="background:var(--grafite-profundo)" aria-hidden="true">
+  <svg viewBox="0 0 1200 90" preserveAspectRatio="none">
+    <polygon class="corte-diag" points="0,0 1200,0 1200,45 0,85" fill="#F1F4F6"/>
+    <polygon class="corte-reto" points="0,0 1200,0 1200,58 0,58" fill="#F1F4F6"/>
+    <path class="pulso pulso-diag" d="M0 85 L392.00 71.93 L406.40 41.45 L425.60 84.81 L440.00 70.33 L692.00 61.93 L706.40 27.45 L725.60 76.81 L740.00 60.33 L1200 45"/>
+    <path class="pulso pulso-reto" d="M0 58 L392.00 58.00 L406.40 28.00 L425.60 72.00 L440.00 58.00 L692.00 58.00 L706.40 24.00 L725.60 74.00 L740.00 58.00 L1200 58"/>
+  </svg>
+</div>
+
+<!-- ====================== BENEFÍCIO 3 (faixa escura) ====================== -->
+<section class="faixa-escura faixa-beneficio">
+  <div class="container">
+    <span class="label">Acerto financeiro</span>
+    <div class="beneficio">
+      <svg class="beneficio-icone" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 17l6-6 4 4 8-8"/><path d="M21 3h-6"/><path d="M21 3v6"/></svg>
+      <div>
+        <span class="tick"></span>
+        <h3 class="h3">Margem por unidade vendida</h3>
+        <p class="corpo">O acerto é por unidade vendida. Sem taxa fixa, sem mensalidade — o freezer só gera custo pra gente, nunca pra você.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- aqui o corte diagonal daria um ombro claro por cima dos blocos escuros:
+     a faixa de números já alterna sozinha, então a divisa vira só o fio de pulso -->
+<svg class="fio-numeros" viewBox="0 0 1200 14" preserveAspectRatio="none" aria-hidden="true">
+  <rect width="1200" height="14" fill="#161F2B"/>
+  <path d="M0 7 H280 l14 -6 l14 12 l14 -6 H600 l14 -7 l14 14 l14 -7 H1200" fill="none" stroke="#80CC28" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" vector-effect="non-scaling-stroke"/>
+</svg>
+
+<!-- ====================== NÚMEROS (alternância interna + count-up) ====================== -->
+<section class="numeros">
+  <div class="num-cel faixa-clara">
+    <div class="numero">R$ 0</div>
+    <span class="num-rotulo">Investimento inicial</span>
+  </div>
+  <div class="num-cel faixa-escura">
+    <div class="numero" data-conta="30" data-sufixo="%">30%</div>
+    <span class="num-rotulo">Margem por unidade</span>
+  </div>
+  <div class="num-cel faixa-clara">
+    <div class="numero" data-conta="10">10</div>
+    <span class="num-rotulo">Sabores no mix</span>
+  </div>
+  <div class="num-cel faixa-escura">
+    <div class="numero" data-conta="7" data-sufixo=" dias">7 dias</div>
+    <span class="num-rotulo">Frequência de reposição</span>
+  </div>
+</section>
+<!-- o fio de pulso fecha a faixa, costurando os 4 blocos -->
+<svg class="fio-numeros" viewBox="0 0 1200 14" preserveAspectRatio="none" aria-hidden="true">
+  <rect width="1200" height="14" fill="#161F2B"/>
+  <path d="M0 7 H280 l14 -6 l14 12 l14 -6 H600 l14 -7 l14 14 l14 -7 H1200" fill="none" stroke="#80CC28" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" vector-effect="non-scaling-stroke"/>
+</svg>
+
+<footer class="rodape-preview">
+  <div class="container">
+    <strong>Guia visual do site MarmiFitness.</strong>
+    Esta página é a referência de cores, tipografia, botões e do divisor de pulso.
+    Toda tela nova é comparada contra ela; desvio só com justificativa explícita.
+  </div>
+</footer>
+
+<script>
+/* comprimento do pulso no espaço da TELA: o SVG usa preserveAspectRatio="none",
+   então cada eixo tem uma escala diferente e getTotalLength() (que mede no viewBox)
+   não serve. Somamos os segmentos já escalados. */
+(function(){
+  function mede(){
+    document.querySelectorAll('.pulso-primeira').forEach(function(p){
+      var svg = p.ownerSVGElement, vb = svg.viewBox.baseVal;
+      var r = svg.getBoundingClientRect();
+      if (!r.width || !vb.width) return;
+      var sx = r.width / vb.width, sy = r.height / vb.height;
+      var n = p.getAttribute('d').match(/-?[\d.]+/g).map(Number), total = 0;
+      for (var i = 2; i < n.length; i += 2) {
+        var dx = (n[i] - n[i-2]) * sx, dy = (n[i+1] - n[i-1]) * sy;
+        total += Math.sqrt(dx*dx + dy*dy);
+      }
+      total = Math.ceil(total) + 2; // folga para o linecap round
+      p.style.strokeDasharray = total;
+      p.style.setProperty('--traco', total);
+    });
+  }
+  mede();
+  window.addEventListener('resize', mede);
+})();
+(function(){
+  var reduz = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var alvos = document.querySelectorAll('[data-conta]');
+  function finaliza(el){ el.textContent = el.dataset.conta + (el.dataset.sufixo || ''); }
+  if (reduz || !('IntersectionObserver' in window)) { alvos.forEach(finaliza); return; }
+  var obs = new IntersectionObserver(function(entradas){
+    entradas.forEach(function(e){
+      if (!e.isIntersecting) return;
+      var el = e.target, ini = null;
+      obs.unobserve(el);
+      // rede de segurança: se o rAF não completar (aba em segundo plano), crava o valor final
+      var garantia = setTimeout(function(){ finaliza(el); }, 1200);
+      requestAnimationFrame(function passo(t){
+        if (ini === null) ini = t;
+        var p = Math.min((t - ini) / 800, 1);
+        el.textContent = Math.round(parseInt(el.dataset.conta,10) * (1 - Math.pow(1 - p, 3))) + (el.dataset.sufixo || '');
+        if (p < 1) { requestAnimationFrame(passo); } else { clearTimeout(garantia); finaliza(el); }
+      });
+    });
+  }, { threshold: .4 });
+  // o HTML carrega com o valor FINAL: sem JS o número correto aparece, em vez de "0%"
+  alvos.forEach(function(el){ el.textContent = '0' + (el.dataset.sufixo || ''); obs.observe(el); });
+})();
+</script>
+</body>
+</html>

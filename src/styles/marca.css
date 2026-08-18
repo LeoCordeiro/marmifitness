@@ -1,0 +1,125 @@
+/* ============================================================
+   MarmiFitness — sistema visual
+   Transcrito de design-previews/direcao-aprovada.html (contrato).
+   Alterar aqui, nunca em componente solto.
+   ============================================================ */
+:root{
+  --mf-branco:#FFFFFF;
+  --mf-lima:#80CC28;
+  --mf-grafite:#212C3A;
+  --mf-grafite-profundo:#161F2B;
+  --mf-neutro-claro:#F1F4F6;
+  --mf-lima-hover:#68A621;
+  --mf-lima-texto:#4A7A18;
+  --mf-grafite-elevado:#304054;
+  --mf-grafite-muted:#57677A;
+  --mf-linha-neutra:#DAE2E7;
+
+  --mf-display:'Archivo',system-ui,sans-serif;
+  --mf-body:'IBM Plex Sans',system-ui,sans-serif;
+  --mf-mono:'IBM Plex Mono','Courier New',monospace;
+
+  --mf-header:76px;
+}
+
+html{scroll-behavior:smooth}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+
+body{
+  margin:0;
+  font-family:var(--mf-body);
+  font-size:17px;
+  line-height:1.6;
+  color:var(--mf-grafite);
+  background:var(--mf-branco);
+  -webkit-font-smoothing:antialiased;
+}
+.v-application{font-family:var(--mf-body)!important}
+
+/* ---------- estrutura ---------- */
+.mf-container{max-width:1240px;margin:0 auto;padding:0 24px;width:100%}
+@media(min-width:768px){.mf-container{padding:0 64px}}
+.mf-secao{padding:56px 0}
+@media(min-width:768px){.mf-secao{padding:72px 0}}
+
+/* ---------- tipografia ---------- */
+.mf-h1{font-family:var(--mf-display);font-weight:900;font-size:36px;line-height:1.05;letter-spacing:-.015em;margin:0}
+.mf-h2{font-family:var(--mf-display);font-weight:900;font-size:27px;line-height:1.1;letter-spacing:-.01em;margin:0}
+.mf-h3{font-family:var(--mf-display);font-weight:800;font-size:18px;line-height:1.25;margin:0}
+.mf-corpo{font-size:16px;line-height:1.6;margin:0}
+.mf-numero{font-family:var(--mf-mono);font-weight:700;font-size:36px;line-height:1;letter-spacing:-.005em}
+.mf-label{font-family:var(--mf-mono);font-weight:600;font-size:11px;line-height:1.2;letter-spacing:.12em;text-transform:uppercase;display:block}
+@media(min-width:768px){
+  .mf-h1{font-size:64px}.mf-h2{font-size:36px}.mf-h3{font-size:21px}
+  .mf-corpo{font-size:17px}.mf-numero{font-size:56px}.mf-label{font-size:12.5px}
+}
+/* itálico com escassez: uma palavra por headline, nunca o texto inteiro */
+.mf-grifo{font-style:italic;font-weight:900;color:var(--mf-lima-texto)}
+.mf-faixa-escura .mf-grifo{color:var(--mf-lima)}
+
+/* ---------- faixas: a alternância vira tipografia ---------- */
+.mf-faixa-escura{background:var(--mf-grafite-profundo);color:var(--mf-branco)}
+.mf-faixa-escura .mf-h2{font-style:italic}
+.mf-faixa-escura .mf-corpo{color:rgba(255,255,255,.72)}
+.mf-faixa-escura .mf-label{color:var(--mf-lima)}
+.mf-faixa-escura .mf-numero{color:var(--mf-lima)}
+.mf-faixa-clara{background:var(--mf-neutro-claro);color:var(--mf-grafite)}
+.mf-faixa-clara .mf-h2{font-style:normal}
+.mf-faixa-clara .mf-corpo{color:var(--mf-grafite-muted)}
+.mf-faixa-clara .mf-label{color:var(--mf-lima-texto)}
+.mf-faixa-clara .mf-numero{color:var(--mf-grafite-profundo)}
+.mf-faixa-branca{background:var(--mf-branco);color:var(--mf-grafite)}
+.mf-faixa-branca .mf-h2{font-style:normal}
+.mf-faixa-branca .mf-corpo{color:var(--mf-grafite-muted)}
+.mf-faixa-branca .mf-label{color:var(--mf-lima-texto)}
+
+/* ---------- tick de pulso ---------- */
+.mf-tick{display:block;width:40px;height:4px;background:var(--mf-lima);border-radius:2px}
+
+/* ---------- botões (Vuetify) ---------- */
+.mf-btn.v-btn{
+  font-family:var(--mf-body);font-weight:700;font-size:15px;letter-spacing:0;
+  text-transform:none;border-radius:6px;padding:0 32px;height:52px;
+}
+.mf-btn--primario.v-btn{background:var(--mf-lima);color:var(--mf-grafite-profundo)}
+.mf-btn--primario.v-btn:hover{background:var(--mf-lima-hover);box-shadow:0 4px 12px rgba(33,44,58,.15)}
+/* anel que expande no hover — eco visual do pulso */
+.mf-btn--primario.v-btn::after{
+  content:"";position:absolute;inset:0;border-radius:8px;border:2px solid var(--mf-lima);
+  opacity:0;pointer-events:none
+}
+.mf-btn--primario.v-btn:hover::after{animation:mf-anel 220ms ease-out forwards}
+@keyframes mf-anel{from{inset:0;opacity:.9}to{inset:-9px;opacity:0}}
+.mf-btn--secundario.v-btn{background:transparent;color:var(--mf-grafite);border:1.5px solid var(--mf-grafite)}
+.mf-btn--secundario.v-btn:hover{border-color:var(--mf-lima);background:rgba(33,44,58,.04)}
+.mf-faixa-escura .mf-btn--secundario.v-btn{border-color:var(--mf-lima);color:var(--mf-branco)}
+.mf-faixa-escura .mf-btn--secundario.v-btn:hover{background:rgba(128,204,40,.12)}
+.mf-btn.v-btn:focus-visible{outline:3px solid var(--mf-grafite);outline-offset:3px}
+.mf-faixa-escura .mf-btn.v-btn:focus-visible{outline-color:var(--mf-branco)}
+
+/* link de apoio */
+.mf-link{font-weight:600;text-decoration:none;color:inherit;border-bottom:2px solid var(--mf-lima);padding-bottom:2px;transition:color .2s}
+.mf-link:hover{color:var(--mf-lima-texto)}
+.mf-faixa-escura .mf-link:hover{color:var(--mf-lima)}
+.mf-link:focus-visible{outline:3px solid currentColor;outline-offset:3px}
+
+/* ---------- foco visível em tudo que recebe teclado ---------- */
+a:focus-visible,button:focus-visible{outline:3px solid var(--mf-grafite);outline-offset:2px}
+.mf-faixa-escura a:focus-visible,.mf-faixa-escura button:focus-visible{outline-color:var(--mf-branco)}
+
+/* ---------- transição de rota ----------
+   fade simples sem mode="out-in": out-in trava a navegação quando o usuário
+   clica rápido entre rotas */
+.mf-rota-enter-active{transition:opacity 260ms ease,transform 260ms ease}
+.mf-rota-leave-active{transition:opacity 120ms ease}
+.mf-rota-enter-from{opacity:0;transform:translateY(8px)}
+.mf-rota-leave-to{opacity:0}
+@media (prefers-reduced-motion:reduce){
+  .mf-rota-enter-active,.mf-rota-leave-active{transition:none}
+  .mf-rota-enter-from{transform:none}
+}
+
+/* pula para o conteúdo — acessibilidade de teclado */
+.mf-pular{position:absolute;left:-9999px;top:0;z-index:100;background:var(--mf-grafite-profundo);
+  color:#fff;padding:12px 20px;border-radius:0 0 6px 0;font-weight:700}
+.mf-pular:focus{left:0}

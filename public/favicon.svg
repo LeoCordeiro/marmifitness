@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400" width="400" height="400" role="img" aria-label="MarmiFitness">
+  <!-- Versão compacta da marca: traços mais grossos e vapor encurtado para
+       aguentar 16px. O stroke vai como ATRIBUTO, não só na folha de estilo —
+       em contexto que ignora o CSS interno do SVG o traço cairia para "none"
+       e o ícone sumiria. O <style> só sobrescreve a cor em tema escuro, onde o
+       grafite desapareceria no fundo da aba. -->
+  <style>
+    @media (prefers-color-scheme: dark) { .estrutura { stroke: #FFFFFF } }
+  </style>
+  <g fill="none" stroke-linecap="round" stroke-linejoin="round">
+    <path class="estrutura" stroke="#212C3A" stroke-width="24"
+          d="M 128 176 L 128 148 Q 128 134 142 134 L 206 134 Q 220 134 220 148 L 220 176"/>
+    <rect class="estrutura" stroke="#212C3A" stroke-width="28"
+          x="40" y="172" width="320" height="196" rx="48"/>
+    <path stroke="#80CC28" stroke-width="26"
+          d="M 12 262 L 130 262 L 156 214 L 174 262 L 198 334 L 226 132
+             C 226 100 210 92 208 68 C 207 50 216 38 226 28"/>
+    <path stroke="#80CC28" stroke-width="22" d="M 290 140 C 305 122 302 104 290 94"/>
+  </g>
+</svg>
