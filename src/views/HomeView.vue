@@ -2,6 +2,7 @@
 import CosturaPulso from '@/components/CosturaPulso.vue'
 import BlocoBeneficio from '@/components/BlocoBeneficio.vue'
 import FaixaNumeros from '@/components/FaixaNumeros.vue'
+import CarrosselPratos from '@/components/CarrosselPratos.vue'
 import FotoFreezer from '@/components/FotoFreezer.vue'
 import { beneficios, paraQuemE, passos, microcopyB2B } from '@/data/conteudo'
 </script>
@@ -14,7 +15,7 @@ import { beneficios, paraQuemE, passos, microcopyB2B } from '@/data/conteudo'
         <div class="mf-hero__texto">
           <h1 class="mf-h1">
             Estoque de marmitas fit,<br>
-            sem <span class="mf-grifo">risco</span> para o seu caixa.
+            <span class="mf-grifo">ideal</span> para seu negócio.
           </h1>
           <p class="mf-corpo mf-hero__apoio">
             Levamos o freezer adesivado, reabastecemos periodicamente e cuidamos da
@@ -56,6 +57,21 @@ import { beneficios, paraQuemE, passos, microcopyB2B } from '@/data/conteudo'
     <section class="mf-faixa-escura mf-secao">
       <div class="mf-container">
         <BlocoBeneficio v-bind="beneficios[2]" />
+      </div>
+    </section>
+
+    <CosturaPulso de="escuro" para="claro" sentido="sobe" />
+
+    <!-- ============ O QUE GIRA NO FREEZER ============ -->
+    <section class="mf-faixa-clara mf-vitrine">
+      <div class="mf-container">
+        <span class="mf-label">O que gira no freezer</span>
+        <h2 class="mf-h2 mf-vitrine__titulo">O mix que o seu público já procura</h2>
+        <span class="mf-tick mf-vitrine__tick" />
+      </div>
+      <CarrosselPratos class="mf-vitrine__esteira" />
+      <div class="mf-container">
+        <RouterLink class="mf-link" to="/linha">Ver a linha completa →</RouterLink>
       </div>
     </section>
 
@@ -146,6 +162,14 @@ import { beneficios, paraQuemE, passos, microcopyB2B } from '@/data/conteudo'
 @media (prefers-reduced-motion: reduce) {
   .mf-hero__texto > *, .mf-hero__arte { animation: none }
 }
+
+/* ---------- vitrine em esteira ---------- */
+.mf-vitrine { padding: 56px 0 48px }
+@media (min-width: 768px) { .mf-vitrine { padding: 64px 0 56px } }
+.mf-vitrine__titulo { margin-top: 12px }
+.mf-vitrine__tick { margin-top: 16px }
+/* a esteira é full-bleed: cortada pelo container ela perderia o efeito de continuidade */
+.mf-vitrine__esteira { margin: 36px 0 32px }
 
 /* ---------- títulos de seção ---------- */
 .mf-titulo-sec { margin-top: 12px }
